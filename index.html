@@ -1,0 +1,1245 @@
+<!doctype html>
+<html lang="en" data-mode="dark" data-brat="false" data-god-mode="false">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0810">
+  <meta name="description" content="The personal profile of Doman Sarkar, full-stack engineer.">
+  <title>Doman Sarkar — Full-Stack Engineer</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --page: #0a0810;
+      --ink: #f8f6ff;
+      --muted: #b7b0c8;
+      --soft: #817a91;
+      --glass: rgba(255, 255, 255, .075);
+      --glass-strong: rgba(255, 255, 255, .11);
+      --line: rgba(255, 255, 255, .14);
+      --accent: #c5a1ff;
+      --accent-deep: #9c69f6;
+      --accent-wash: rgba(165, 111, 255, .22);
+      --shadow: rgba(0, 0, 0, .3);
+      --field: rgba(7, 5, 13, .43);
+      --focus: #eadbff;
+      --ambient: rgba(94, 68, 149, .16);
+      --avatar-end: rgba(58, 35, 99, .9);
+      --reflection-color: 255 255 255;
+    }
+
+    html[data-mode="light"] {
+      color-scheme: light;
+      --page: #eee3ff;
+      --ink: #17121f;
+      --muted: #5d566b;
+      --soft: #777084;
+      --glass: rgba(255, 255, 255, .58);
+      --glass-strong: rgba(255, 255, 255, .78);
+      --line: rgba(70, 48, 100, .15);
+      --accent: #7137c8;
+      --accent-deep: #8e5ae0;
+      --accent-wash: rgba(142, 90, 224, .15);
+      --shadow: rgba(57, 37, 86, .11);
+      --field: rgba(255, 255, 255, .72);
+      --focus: #5628a0;
+      --ambient: rgba(142, 90, 224, .11);
+      --avatar-end: rgba(68, 40, 115, .86);
+      --reflection-color: 113 55 200;
+    }
+
+    html[data-brat="true"] {
+      color-scheme: dark;
+      --page: #10130b;
+      --ink: #f4ff00;
+      --muted: #d2db43;
+      --soft: #9ca52c;
+      --glass: rgba(208, 225, 0, .09);
+      --glass-strong: rgba(208, 225, 0, .15);
+      --line: rgba(229, 246, 37, .27);
+      --accent: #f4ff00;
+      --accent-deep: #c8dd00;
+      --accent-wash: rgba(213, 234, 0, .23);
+      --shadow: rgba(0, 0, 0, .38);
+      --field: rgba(8, 10, 4, .5);
+      --focus: #fbff92;
+      --ambient: rgba(198, 224, 0, .15);
+      --avatar-end: rgba(40, 45, 0, .9);
+      --reflection-color: 244 255 0;
+    }
+
+    html[data-god-mode="true"] {
+      color-scheme: dark;
+      --page: #120307;
+      --ink: #fff0f4;
+      --muted: #ffadbb;
+      --soft: #d27789;
+      --glass: rgba(255, 14, 59, .1);
+      --glass-strong: rgba(255, 29, 74, .17);
+      --line: rgba(255, 47, 84, .47);
+      --accent: #ff4263;
+      --accent-deep: #e6003b;
+      --accent-wash: rgba(255, 0, 49, .22);
+      --shadow: rgba(255, 0, 45, .19);
+      --field: rgba(10, 0, 4, .7);
+      --focus: #ffdbe1;
+      --ambient: rgba(255, 0, 43, .2);
+      --avatar-end: rgba(92, 0, 25, .95);
+      --reflection-color: 255 66 99;
+    }
+
+    html[data-god-mode="true"] .glass {
+      box-shadow: inset 0 1px 0 rgba(255, 112, 139, .28), 0 0 0 1px rgba(255, 36, 72, .1), 0 24px 70px var(--shadow);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { min-width: 320px; background: var(--page); scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--ink);
+      background-color: var(--page);
+      background-image:
+        radial-gradient(ellipse at 14% 5%, var(--accent-wash), transparent 35rem),
+        radial-gradient(ellipse at 87% 42%, var(--ambient), transparent 32rem);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+      transition: color .35s ease, background-color .35s ease, background-image .35s ease;
+    }
+
+    button, input, textarea { font: inherit; }
+    button { color: inherit; }
+    a { color: inherit; }
+
+    .page-wrap {
+      width: min(1100px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 24px 0 calc(30px + 5vh);
+    }
+
+    .holiday-lights {
+      position: relative;
+      height: 48px;
+      margin-bottom: 5px;
+      pointer-events: none;
+    }
+
+    .lights-wire {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 43px;
+      overflow: visible;
+    }
+
+    .lights-wire path {
+      fill: none;
+      stroke: var(--line);
+      stroke-width: 1.5;
+      vector-effect: non-scaling-stroke;
+    }
+
+    .holiday-bulb {
+      position: absolute;
+      top: var(--drop);
+      left: var(--x);
+      width: 9px;
+      height: 13px;
+      border-radius: 5px 5px 7px 7px;
+      background: var(--bulb);
+      box-shadow: 0 0 7px 2px color-mix(in srgb, var(--bulb) 70%, transparent), 0 0 18px 4px color-mix(in srgb, var(--bulb) 35%, transparent);
+      animation: bulb-twinkle 2.1s ease-in-out var(--delay) infinite alternate;
+    }
+
+    .holiday-bulb::before {
+      position: absolute;
+      top: -4px;
+      left: 2px;
+      width: 5px;
+      height: 5px;
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 2px 2px 1px 1px;
+      background: rgba(255,255,255,.42);
+      content: "";
+    }
+
+    @keyframes bulb-twinkle {
+      from { opacity: .62; filter: brightness(.85); }
+      to { opacity: 1; filter: brightness(1.2); }
+    }
+
+    .snowfall {
+      position: fixed;
+      z-index: 8;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 68px;
+    }
+
+    .wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--muted);
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .wordmark-mark {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: linear-gradient(145deg, var(--glass-strong), transparent);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.23);
+      color: var(--ink);
+      letter-spacing: -.05em;
+    }
+
+    .mode-toggle {
+      display: inline-flex;
+      min-height: 42px;
+      align-items: center;
+      gap: 9px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--glass);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 8px 30px var(--shadow);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: var(--ink);
+      cursor: pointer;
+      font-size: .82rem;
+      font-weight: 650;
+      transition: transform .2s ease, background .2s ease;
+    }
+
+    .mode-toggle:hover { transform: translateY(-1px); background: var(--glass-strong); }
+    .mode-toggle svg { width: 17px; height: 17px; color: var(--accent); }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.04fr) minmax(340px, .96fr);
+      align-items: center;
+      gap: clamp(36px, 7vw, 88px);
+      margin-bottom: 76px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 19px;
+      color: var(--accent);
+      font-size: .74rem;
+      font-weight: 750;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 19px;
+      height: 1px;
+      background: currentColor;
+      content: "";
+    }
+
+    h1 {
+      max-width: 620px;
+      margin: 0;
+      font-size: clamp(3.25rem, 7.3vw, 6.25rem);
+      font-weight: 680;
+      letter-spacing: -.075em;
+      line-height: .98;
+    }
+
+    .role {
+      margin: 20px 0 0;
+      color: var(--muted);
+      font-size: clamp(1.1rem, 2.3vw, 1.42rem);
+      font-weight: 520;
+      letter-spacing: -.025em;
+    }
+
+    .intro {
+      max-width: 505px;
+      margin: 18px 0 0;
+      color: var(--soft);
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .glass {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(145deg, var(--glass-strong), var(--glass) 58%, rgba(255,255,255,.025));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 24px 70px var(--shadow);
+      backdrop-filter: blur(24px) saturate(145%);
+      -webkit-backdrop-filter: blur(24px) saturate(145%);
+    }
+
+    .snow-pile {
+      position: absolute;
+      z-index: 2;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: var(--snow-depth, 0px);
+      border-radius: inherit;
+      background:
+        radial-gradient(ellipse at 18% 5%, rgba(255,255,255,.98), transparent 56%),
+        linear-gradient(180deg, rgba(255,255,255,.96), rgba(231,242,255,.84) 74%, rgba(218,232,247,.54));
+      clip-path: polygon(0 0, 100% 0, 100% 54%, 96% 74%, 92% 57%, 87% 87%, 82% 62%, 77% 78%, 72% 53%, 67% 86%, 62% 61%, 57% 77%, 52% 54%, 46% 84%, 41% 60%, 36% 78%, 31% 52%, 26% 82%, 21% 59%, 16% 77%, 11% 55%, 6% 81%, 3% 60%, 0 75%);
+      filter: drop-shadow(0 1px 2px rgba(255,255,255,.4));
+      pointer-events: none;
+      transition: height 1s ease-out;
+    }
+
+    .snow-pile::after {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255,255,255,.48), transparent 65%);
+      content: "";
+    }
+
+    .edge-reflection {
+      position: absolute;
+      z-index: 4;
+      inset: 0;
+      padding: 3px;
+      border-radius: inherit;
+      background: conic-gradient(
+        from calc(var(--edge-angle, 0deg) - 22deg),
+        transparent 0deg,
+        rgb(var(--reflection-color) / 0) 7deg,
+        rgb(var(--reflection-color) / var(--edge-alpha, 0)) 15deg,
+        rgb(255 255 255 / var(--edge-hot-alpha, 0)) 22deg,
+        rgb(var(--reflection-color) / var(--edge-alpha, 0)) 29deg,
+        rgb(var(--reflection-color) / 0) 38deg,
+        transparent 46deg 360deg
+      );
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .source-panel {
+      position: fixed;
+      z-index: 30;
+      display: none;
+      width: min(370px, calc(100vw - 24px));
+      max-height: min(320px, 58vh);
+      overflow: hidden;
+      border: 1px solid rgba(255, 44, 80, .72);
+      border-radius: 14px;
+      background: rgba(13, 3, 7, .94);
+      box-shadow: 0 0 0 1px rgba(255, 25, 62, .16), 0 0 26px rgba(255, 0, 48, .27), 0 18px 55px rgba(0, 0, 0, .48);
+      color: #ffc4cf;
+      pointer-events: none;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    html[data-god-mode="true"] .source-panel { display: block; }
+
+    .source-panel-heading {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-bottom: 1px solid rgba(255, 44, 80, .32);
+      color: #ff5472;
+      font-size: .65rem;
+      font-weight: 760;
+      letter-spacing: .12em;
+    }
+
+    .source-panel-heading::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ff214c;
+      box-shadow: 0 0 9px #ff214c;
+      content: "";
+    }
+
+    .source-panel pre {
+      max-height: calc(min(320px, 58vh) - 38px);
+      margin: 0;
+      overflow: auto;
+      padding: 11px 12px 13px;
+      scrollbar-color: rgba(255, 45, 83, .65) rgba(255,255,255,.05);
+    }
+
+    .source-panel code {
+      color: #ffd9e0;
+      font: 11px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .god-mode-toast {
+      position: fixed;
+      z-index: 31;
+      top: 18px;
+      left: 50%;
+      padding: 10px 17px;
+      border: 1px solid rgba(255, 50, 84, .8);
+      border-radius: 999px;
+      background: rgba(20, 1, 7, .94);
+      box-shadow: 0 0 22px rgba(255, 0, 48, .32);
+      color: #ff5472;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, -10px);
+      transition: opacity .2s ease, transform .2s ease;
+      white-space: nowrap;
+    }
+
+    .god-mode-toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+
+    .page-wrap.god-mode-shake {
+      animation: god-mode-shake .72s cubic-bezier(.36, .07, .19, .97) 1;
+      transform-origin: center top;
+    }
+
+    @keyframes god-mode-shake {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(0); }
+      12%, 36%, 60%, 84% { transform: translate3d(-8px, 1px, 0) rotate(-.28deg); }
+      24%, 48%, 72%, 92% { transform: translate3d(8px, -1px, 0) rotate(.28deg); }
+    }
+
+    .profile-card {
+      position: relative;
+      min-height: 390px;
+      overflow: hidden;
+      padding: 30px;
+      border-radius: 30px;
+      isolation: isolate;
+    }
+
+    .profile-card::before {
+      position: absolute;
+      z-index: -1;
+      top: -112px;
+      right: -94px;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, rgba(255,255,255,.65), var(--accent-deep) 22%, transparent 70%);
+      filter: blur(15px);
+      opacity: .55;
+      content: "";
+    }
+
+    .card-topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-size: .78rem;
+      font-weight: 630;
+    }
+
+    .availability { display: inline-flex; align-items: center; gap: 8px; }
+    .availability::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #a5e6b8;
+      box-shadow: 0 0 12px rgba(165,230,184,.85);
+      content: "";
+    }
+
+    .card-index { opacity: .7; letter-spacing: .08em; }
+
+    .avatar-wrap {
+      display: grid;
+      width: 110px;
+      height: 110px;
+      margin: 39px 0 24px;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 34px;
+      background:
+        radial-gradient(circle at 30% 20%, rgba(255,255,255,.8), transparent 25%),
+        linear-gradient(145deg, var(--accent), var(--accent-deep) 70%, var(--avatar-end));
+      box-shadow: inset 0 1px 1px rgba(255,255,255,.55), 0 18px 45px var(--accent-wash);
+      color: #fff;
+      font-size: 3.2rem;
+      font-weight: 640;
+      letter-spacing: -.1em;
+    }
+
+    html[data-mode="light"] .avatar-wrap { color: #fff; }
+    .card-name { margin: 0; font-size: 1.8rem; font-weight: 650; letter-spacing: -.05em; }
+    .card-role { margin: 4px 0 0; color: var(--muted); font-size: .96rem; }
+
+    .card-divider { height: 1px; margin: 24px 0 18px; background: var(--line); }
+    .card-meta { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: .86rem; }
+    .card-meta svg { width: 17px; height: 17px; color: var(--accent); }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: clamp(1.55rem, 3vw, 2rem);
+      font-weight: 620;
+      letter-spacing: -.055em;
+    }
+
+    .section-heading p { margin: 0; color: var(--soft); font-size: .88rem; }
+
+    .skills { margin-bottom: 78px; }
+    .skill-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+
+    .skill-card {
+      min-height: 145px;
+      padding: 22px 23px;
+      border-radius: 21px;
+      transition: transform .22s ease, border-color .22s ease;
+    }
+
+    .skill-card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+    .skill-symbol { display: inline-grid; min-width: 36px; height: 36px; padding: 0 8px; place-items: center; border: 1px solid var(--line); border-radius: 12px; background: var(--accent-wash); color: var(--accent); font-size: .79rem; font-weight: 750; }
+    .skill-card h3 { margin: 16px 0 3px; font-size: 1.02rem; font-weight: 650; }
+    .skill-card p { margin: 0; color: var(--soft); font-size: .82rem; }
+
+    .contact {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(24px, 4vw, 39px);
+      border-radius: 28px;
+    }
+
+    .contact::after {
+      position: absolute;
+      z-index: -1;
+      right: -100px;
+      bottom: -160px;
+      width: 360px;
+      height: 300px;
+      border-radius: 50%;
+      background: var(--accent-wash);
+      filter: blur(70px);
+      content: "";
+    }
+
+    .contact-copy { max-width: 520px; margin-bottom: 22px; }
+    .contact-copy h2 { margin: 0 0 7px; font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight: 620; letter-spacing: -.055em; }
+    .contact-copy p { margin: 0; color: var(--muted); font-size: .91rem; }
+
+    .contact-form { max-width: 720px; }
+
+    .reply-row { display: flex; align-items: center; gap: 9px; margin-bottom: 11px; }
+
+    .email-toggle {
+      display: inline-grid;
+      width: 30px;
+      height: 30px;
+      flex: 0 0 30px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--glass);
+      color: var(--accent);
+      cursor: pointer;
+      font-size: 1.2rem;
+      line-height: 1;
+      transition: transform .2s ease, background .2s ease;
+    }
+
+    .email-toggle:hover { transform: rotate(90deg); background: var(--glass-strong); }
+    .reply-label { color: var(--muted); font-size: .81rem; }
+
+    .email-field-wrap { margin: 0 0 12px; }
+    .email-field-wrap[hidden] { display: none; }
+    .email-field {
+      width: min(100%, 360px);
+      min-height: 43px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      outline: none;
+      background: var(--field);
+      color: var(--ink);
+    }
+
+    .email-field::placeholder, .message-field::placeholder { color: var(--soft); opacity: .9; }
+
+    .composer {
+      display: flex;
+      align-items: end;
+      gap: 10px;
+      min-height: 67px;
+      padding: 8px 8px 8px 17px;
+      border: 1px solid var(--line);
+      border-radius: 19px;
+      background: var(--field);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 10px 25px var(--shadow);
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+
+    .composer:focus-within { border-color: color-mix(in srgb, var(--accent) 70%, transparent); box-shadow: 0 0 0 3px var(--accent-wash); }
+
+    .message-field {
+      width: 100%;
+      min-height: 48px;
+      max-height: 180px;
+      resize: vertical;
+      padding: 13px 0 8px;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    .send-button {
+      display: inline-grid;
+      width: 48px;
+      height: 48px;
+      flex: 0 0 48px;
+      place-items: center;
+      border: 0;
+      border-radius: 14px;
+      background: linear-gradient(145deg, var(--accent), var(--accent-deep));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 6px 18px var(--accent-wash);
+      color: #17101f;
+      cursor: pointer;
+      transition: transform .2s ease, filter .2s ease;
+    }
+
+    html[data-brat="true"] .send-button { color: #111; }
+    .send-button:hover { transform: translateY(-1px); filter: brightness(1.09); }
+    .send-button svg { width: 19px; height: 19px; }
+    .contact-note { margin: 12px 2px 0; color: var(--soft); font-size: .74rem; line-height: 1.55; }
+    .form-status { min-height: 1.3em; margin: 7px 2px 0; color: var(--accent); font-size: .79rem; }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 24px;
+      color: var(--soft);
+      font-size: .75rem;
+    }
+
+    .skills-ticker {
+      position: fixed;
+      z-index: 40;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      display: flex;
+      height: 5vh;
+      min-height: 40px;
+      max-height: 60px;
+      align-items: center;
+      gap: 14px;
+      overflow: hidden;
+      padding: 0 15px;
+      border-top: 1px solid var(--line);
+      background: color-mix(in srgb, var(--page) 76%, transparent);
+      box-shadow: 0 -8px 28px var(--shadow), inset 0 1px 0 rgba(255,255,255,.1);
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+    }
+
+    .ticker-label {
+      z-index: 1;
+      flex: 0 0 auto;
+      color: var(--accent);
+      font-size: .62rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+    }
+
+    .ticker-window {
+      min-width: 0;
+      flex: 1 1 auto;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 2%, #000 98%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 2%, #000 98%, transparent);
+    }
+
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: skills-scroll 52s linear infinite;
+      will-change: transform;
+    }
+
+    .ticker-set {
+      display: flex;
+      width: max-content;
+      min-width: calc(100vw - 94px);
+      flex: 0 0 max-content;
+      align-items: center;
+      justify-content: space-around;
+      gap: 24px;
+      padding: 0 16px;
+    }
+
+    .ticker-skill {
+      flex: 0 0 auto;
+      color: var(--muted);
+      font-size: .72rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .ticker-skill::before {
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      margin: 0 9px 1px 0;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 9px var(--accent-wash);
+      content: "";
+    }
+
+    @keyframes skills-scroll {
+      to { transform: translateX(-50%); }
+    }
+
+    .brat-note { display: none; }
+    html[data-brat="true"] .brat-note { display: inline; color: var(--accent); }
+
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+    @media (max-width: 780px) {
+      .topbar { margin-bottom: 48px; }
+      .hero { grid-template-columns: 1fr; gap: 35px; margin-bottom: 59px; }
+      .profile-card { min-height: 350px; }
+      .avatar-wrap { margin-top: 31px; }
+      .skills { margin-bottom: 60px; }
+    }
+
+    @media (max-width: 580px) {
+      .page-wrap { width: min(100% - 32px, 480px); padding-top: 16px; }
+      .topbar { margin-bottom: 43px; }
+      .wordmark { font-size: .66rem; letter-spacing: .12em; }
+      .wordmark-mark { width: 31px; height: 31px; }
+      .mode-toggle { min-height: 39px; padding: 0 11px; font-size: .75rem; }
+      h1 { font-size: clamp(3.15rem, 16vw, 4.7rem); }
+      .intro { font-size: .94rem; }
+      .profile-card { min-height: 330px; padding: 23px; border-radius: 24px; }
+      .avatar-wrap { width: 91px; height: 91px; margin: 30px 0 20px; border-radius: 29px; font-size: 2.7rem; }
+      .section-heading { display: block; }
+      .section-heading p { margin-top: 5px; }
+      .skill-grid { grid-template-columns: 1fr; gap: 10px; }
+      .skill-card { display: grid; min-height: 100px; grid-template-columns: 42px 1fr; column-gap: 13px; align-content: center; padding: 17px; }
+      .skill-symbol { grid-row: span 2; align-self: center; }
+      .skill-card h3 { margin: 0 0 2px; }
+      .contact { padding: 22px 17px; border-radius: 23px; }
+      .composer { gap: 6px; padding-left: 12px; }
+      .send-button { width: 44px; height: 44px; flex-basis: 44px; }
+      .footer { flex-direction: column; gap: 4px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      .holiday-bulb { animation: none; }
+      .page-wrap.god-mode-shake { animation: none; }
+      .ticker-track { animation: none; }
+      .ticker-window { overflow-x: auto; scrollbar-width: thin; }
+    }
+  </style>
+</head>
+<body>
+  <canvas class="snowfall" id="snowfall" aria-hidden="true"></canvas>
+  <aside class="source-panel" id="sourcePanel" aria-hidden="true">
+    <div class="source-panel-heading">GOD MODE / LIVE HTML</div>
+    <pre><code id="sourceCode"></code></pre>
+  </aside>
+  <div class="god-mode-toast" id="godModeToast" role="status" aria-live="polite"></div>
+  <div class="page-wrap">
+    <div class="holiday-lights" aria-hidden="true">
+      <svg class="lights-wire" viewBox="0 0 1100 55" preserveAspectRatio="none"><path d="M 0 9 C 115 39 230 39 345 12 S 575 -5 690 18 S 900 40 1100 8"></path></svg>
+      <span class="holiday-bulb" style="--x: 8%; --drop: 21px; --bulb: #ff667b; --delay: -.3s;"></span>
+      <span class="holiday-bulb" style="--x: 21%; --drop: 34px; --bulb: #c5ef72; --delay: -1.2s;"></span>
+      <span class="holiday-bulb" style="--x: 35%; --drop: 17px; --bulb: #ffe07a; --delay: -.8s;"></span>
+      <span class="holiday-bulb" style="--x: 49%; --drop: 5px; --bulb: #a9d9ff; --delay: -1.7s;"></span>
+      <span class="holiday-bulb" style="--x: 63%; --drop: 21px; --bulb: #ff667b; --delay: -.6s;"></span>
+      <span class="holiday-bulb" style="--x: 77%; --drop: 34px; --bulb: #c5ef72; --delay: -1.4s;"></span>
+      <span class="holiday-bulb" style="--x: 91%; --drop: 20px; --bulb: #ffe07a; --delay: -.1s;"></span>
+    </div>
+    <header class="topbar">
+      <a class="wordmark" href="#top" aria-label="Doman Sarkar home">
+        <span class="wordmark-mark" aria-hidden="true">DS</span>
+        <span>Personal space</span>
+      </a>
+      <button class="mode-toggle" id="modeToggle" type="button" aria-label="Switch to light mode">
+        <svg id="modeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3.6"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+        </svg>
+        <span id="modeLabel">Light mode</span>
+      </button>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">A little about me</p>
+          <h1 id="hero-title">Doman<br>Sarkar<span aria-hidden="true">.</span></h1>
+          <p class="role">Full-Stack Engineer</p>
+          <p class="intro">I turn odd ideas into working things. I like building thoughtful products, solving hard problems, and finding the right shape for a good idea.</p>
+        </div>
+
+        <article class="profile-card glass" aria-label="Profile card for Doman Sarkar">
+          <span class="snow-pile" aria-hidden="true"></span>
+          <span class="edge-reflection" aria-hidden="true"></span>
+          <div class="card-topline">
+            <span class="availability">Building and learning</span>
+            <span class="card-index">PROFILE&nbsp; / &nbsp;01</span>
+          </div>
+          <div class="avatar-wrap" aria-hidden="true">D</div>
+          <h2 class="card-name">Doman Sarkar</h2>
+          <p class="card-role">Full-Stack Engineer</p>
+          <div class="card-divider"></div>
+          <div class="card-meta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
+            <span>Bengaluru, India</span>
+          </div>
+        </article>
+      </section>
+
+      <section class="skills" aria-labelledby="skills-title">
+        <div class="section-heading">
+          <h2 id="skills-title">A few things I work with</h2>
+          <p>Three tools from my day-to-day toolkit</p>
+        </div>
+        <div class="skill-grid">
+          <article class="skill-card glass">
+            <span class="snow-pile" aria-hidden="true"></span>
+            <span class="edge-reflection" aria-hidden="true"></span>
+            <span class="skill-symbol" aria-hidden="true">C#</span>
+            <h3>C#</h3>
+            <p>Backend and application development</p>
+          </article>
+          <article class="skill-card glass">
+            <span class="snow-pile" aria-hidden="true"></span>
+            <span class="edge-reflection" aria-hidden="true"></span>
+            <span class="skill-symbol" aria-hidden="true">R</span>
+            <h3>React</h3>
+            <p>Interfaces for the web</p>
+          </article>
+          <article class="skill-card glass">
+            <span class="snow-pile" aria-hidden="true"></span>
+            <span class="edge-reflection" aria-hidden="true"></span>
+            <span class="skill-symbol" aria-hidden="true">JS</span>
+            <h3>JavaScript</h3>
+            <p>Bringing ideas to life in the browser</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="contact glass" aria-labelledby="contact-title">
+        <span class="snow-pile" aria-hidden="true"></span>
+        <span class="edge-reflection" aria-hidden="true"></span>
+        <div class="contact-copy">
+          <p class="eyebrow">Say hello</p>
+          <h2 id="contact-title">Have a thought to share?</h2>
+          <p>Drop me a note. Add your email with the plus button if you’d like a reply.</p>
+        </div>
+        <form class="contact-form" id="contactForm">
+          <div class="reply-row">
+            <button class="email-toggle" id="emailToggle" type="button" aria-expanded="false" aria-controls="emailFieldWrap" aria-label="Add an email address for a reply">+</button>
+            <span class="reply-label" id="replyLabel">Add an email for a reply (optional)</span>
+          </div>
+          <div class="email-field-wrap" id="emailFieldWrap" hidden>
+            <label class="visually-hidden" for="replyEmail">Your email address (optional)</label>
+            <input class="email-field" id="replyEmail" name="replyEmail" type="email" autocomplete="email" placeholder="you@example.com">
+          </div>
+          <div class="composer">
+            <label class="visually-hidden" for="message">Your message</label>
+            <textarea class="message-field" id="message" name="message" rows="1" required placeholder="Write a message…"></textarea>
+            <button class="send-button" type="submit" aria-label="Open your email app with this message">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 3-7.2 18-3.9-7.8L2 9.3 21 3Z"></path><path d="M21 3 9.9 13.2"></path></svg>
+            </button>
+          </div>
+          <p class="contact-note">This page doesn’t store your message. Your email app will open to send it; the sender address is controlled by that app.</p>
+          <p class="form-status" id="formStatus" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Made with a little glass and a lot of curiosity.</span>
+      <span class="brat-note" aria-live="polite">brat mode: on ✳</span>
+      <span>© <span id="year"></span> Doman Sarkar</span>
+    </footer>
+  </div>
+
+  <style>
+    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  </style>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const modeToggle = document.getElementById('modeToggle');
+      const modeLabel = document.getElementById('modeLabel');
+      const modeIcon = document.getElementById('modeIcon');
+      const contactForm = document.getElementById('contactForm');
+      const messageField = document.getElementById('message');
+      const replyEmail = document.getElementById('replyEmail');
+      const emailToggle = document.getElementById('emailToggle');
+      const emailFieldWrap = document.getElementById('emailFieldWrap');
+      const replyLabel = document.getElementById('replyLabel');
+      const formStatus = document.getElementById('formStatus');
+      const glassSurfaces = [...document.querySelectorAll('.glass')];
+      const pageWrap = document.querySelector('.page-wrap');
+      const sourcePanel = document.getElementById('sourcePanel');
+      const sourceCode = document.getElementById('sourceCode');
+      const godModeToast = document.getElementById('godModeToast');
+
+      let savedMode = 'dark';
+      try { savedMode = localStorage.getItem('doman-profile-mode') || 'dark'; } catch (_) {}
+
+      function applyMode(mode) {
+        root.dataset.mode = mode;
+        const next = mode === 'dark' ? 'light' : 'dark';
+        modeLabel.textContent = next === 'light' ? 'Light mode' : 'Dark mode';
+        modeToggle.setAttribute('aria-label', `Switch to ${next} mode`);
+        modeIcon.innerHTML = mode === 'dark'
+          ? '<circle cx="12" cy="12" r="3.6"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>'
+          : '<path d="M20.3 15.3A8.5 8.5 0 0 1 8.7 3.7 8.5 8.5 0 1 0 20.3 15.3Z"></path>';
+        try { localStorage.setItem('doman-profile-mode', mode); } catch (_) {}
+      }
+
+      applyMode(savedMode === 'light' ? 'light' : 'dark');
+      modeToggle.addEventListener('click', () => {
+        applyMode(root.dataset.mode === 'dark' ? 'light' : 'dark');
+      });
+
+      emailToggle.addEventListener('click', () => {
+        const isOpen = emailToggle.getAttribute('aria-expanded') === 'true';
+        emailToggle.setAttribute('aria-expanded', String(!isOpen));
+        emailFieldWrap.hidden = isOpen;
+        emailToggle.textContent = isOpen ? '+' : '−';
+        emailToggle.setAttribute('aria-label', isOpen ? 'Add an email address for a reply' : 'Hide optional reply email field');
+        replyLabel.textContent = isOpen ? 'Add an email for a reply (optional)' : 'Your email for a reply (optional)';
+        if (!isOpen) replyEmail.focus();
+      });
+
+      document.addEventListener('input', (event) => {
+        if (event.target.matches('input, textarea')) {
+          const typedBrat = [...document.querySelectorAll('input, textarea')]
+            .some((field) => field.value.includes('brat'));
+          root.dataset.brat = typedBrat ? 'true' : 'false';
+        }
+      });
+
+      const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let lastPointer = null;
+      let reflectionFrame = 0;
+      const snowCanvas = document.getElementById('snowfall');
+      const snowContext = snowCanvas.getContext('2d');
+      const snowPiles = [...document.querySelectorAll('.snow-pile')];
+      const pageStartedAt = Date.now();
+      const ambientSnow = [];
+      const wiggleSamples = [];
+      let lastGodToggleAt = 0;
+      let previousSnowFrame = 0;
+      let godModeToastTimer = 0;
+
+      function updateSnowPiles() {
+        const elapsed = Date.now() - pageStartedAt;
+        const buildUp = 18 * (1 - Math.exp(-elapsed / 70000));
+        snowPiles.forEach((pile, index) => {
+          const variation = 0.92 + (index % 3) * 0.035;
+          pile.style.setProperty('--snow-depth', `${(buildUp * variation).toFixed(1)}px`);
+        });
+      }
+
+      function resizeSnowCanvas() {
+        const scale = Math.min(window.devicePixelRatio || 1, 2);
+        snowCanvas.width = Math.round(window.innerWidth * scale);
+        snowCanvas.height = Math.round(window.innerHeight * scale);
+        snowContext.setTransform(scale, 0, 0, scale, 0, 0);
+      }
+
+      function makeAmbientFlake(randomY = false) {
+        return {
+          x: Math.random() * window.innerWidth,
+          y: randomY ? Math.random() * window.innerHeight : -8,
+          radius: 0.8 + Math.random() * 1.7,
+          speed: 28 + Math.random() * 52,
+          drift: 5 + Math.random() * 20,
+          phase: Math.random() * Math.PI * 2,
+          opacity: 0.36 + Math.random() * 0.5
+        };
+      }
+
+      function showGodModeToast(message) {
+        godModeToast.textContent = message;
+        godModeToast.classList.add('is-visible');
+        window.clearTimeout(godModeToastTimer);
+        godModeToastTimer = window.setTimeout(() => godModeToast.classList.remove('is-visible'), 1900);
+      }
+
+      function setGodMode(enabled) {
+        root.dataset.godMode = String(enabled);
+        if (enabled) {
+          showGodModeToast('GOD MODE UNLOCKED');
+          pageWrap.classList.remove('god-mode-shake');
+          requestAnimationFrame(() => pageWrap.classList.add('god-mode-shake'));
+          window.setTimeout(() => pageWrap.classList.remove('god-mode-shake'), 760);
+        } else {
+          showGodModeToast('GOD MODE DISABLED');
+        }
+      }
+
+      function maybeToggleGodMode(x, y, now) {
+        wiggleSamples.push({ x, y, time: now });
+        while (wiggleSamples.length && now - wiggleSamples[0].time > 460) wiggleSamples.shift();
+        if (wiggleSamples.length < 5) return;
+
+        let distanceTravelled = 0;
+        let reversals = 0;
+        let previousDirection = null;
+        for (let index = 1; index < wiggleSamples.length; index += 1) {
+          const dx = wiggleSamples[index].x - wiggleSamples[index - 1].x;
+          const dy = wiggleSamples[index].y - wiggleSamples[index - 1].y;
+          const segment = Math.hypot(dx, dy);
+          distanceTravelled += segment;
+          if (segment >= 12) {
+            const direction = { x: dx / segment, y: dy / segment };
+            if (previousDirection && direction.x * previousDirection.x + direction.y * previousDirection.y < -0.25) reversals += 1;
+            previousDirection = direction;
+          }
+        }
+
+        const first = wiggleSamples[0];
+        const netDistance = Math.hypot(x - first.x, y - first.y);
+        if (distanceTravelled >= 300 && reversals >= 2 && netDistance <= 155 && now - lastGodToggleAt > 1100) {
+          setGodMode(root.dataset.godMode !== 'true');
+          lastGodToggleAt = now;
+          wiggleSamples.length = 0;
+        }
+      }
+
+      function sourcePreviewAt(x, y) {
+        const target = document.elementFromPoint(x, y);
+        const element = target instanceof Element ? target : target?.parentElement;
+        if (!element) return '<!-- move over a page element to inspect its markup -->';
+        const signature = `<${element.tagName.toLowerCase()}${element.id ? `#${element.id}` : ''}${element.classList?.length ? `.${[...element.classList].join('.')}` : ''}>`;
+        const markup = element.outerHTML.replace(/></g, '>\n<');
+        const preview = markup.length > 1150 ? `${markup.slice(0, 1150)}\n<!-- source preview truncated -->` : markup;
+        return `${signature}\n\n${preview}`;
+      }
+
+      function positionSourcePanel(x, y) {
+        if (root.dataset.godMode !== 'true') return;
+        sourceCode.textContent = sourcePreviewAt(x, y);
+        sourcePanel.style.visibility = 'visible';
+        const panelBounds = sourcePanel.getBoundingClientRect();
+        const gap = 22;
+        let left = x + gap;
+        let top = y + gap;
+        if (left + panelBounds.width > window.innerWidth - 10) left = x - panelBounds.width - gap;
+        if (top + panelBounds.height > window.innerHeight - 10) top = y - panelBounds.height - gap;
+        sourcePanel.style.left = `${Math.max(10, Math.min(left, window.innerWidth - panelBounds.width - 10))}px`;
+        sourcePanel.style.top = `${Math.max(10, Math.min(top, window.innerHeight - panelBounds.height - 10))}px`;
+      }
+
+      function drawSnow(now) {
+        const delta = previousSnowFrame ? Math.min((now - previousSnowFrame) / 1000, 0.05) : 0;
+        previousSnowFrame = now;
+        snowContext.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+        if (!document.hidden) {
+          for (const flake of ambientSnow) {
+            flake.y += flake.speed * delta;
+            flake.x += Math.sin(now / 1100 + flake.phase) * flake.drift * delta;
+            if (flake.y > window.innerHeight + 4) Object.assign(flake, makeAmbientFlake());
+            if (flake.x < -6) flake.x = window.innerWidth + 4;
+            if (flake.x > window.innerWidth + 6) flake.x = -4;
+            snowContext.globalAlpha = flake.opacity;
+            snowContext.beginPath();
+            snowContext.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+            snowContext.fillStyle = '#fff';
+            snowContext.fill();
+          }
+
+        }
+
+        snowContext.globalAlpha = 1;
+        if (!reduceMotion) requestAnimationFrame(drawSnow);
+      }
+
+      updateSnowPiles();
+      window.setInterval(updateSnowPiles, 1000);
+      resizeSnowCanvas();
+      window.addEventListener('resize', resizeSnowCanvas, { passive: true });
+      if (!reduceMotion) {
+        const flakeCount = Math.max(32, Math.min(66, Math.round(window.innerWidth / 18)));
+        for (let index = 0; index < flakeCount; index += 1) ambientSnow.push(makeAmbientFlake(true));
+        requestAnimationFrame(drawSnow);
+      }
+
+      function paintBorderReflection(x, y) {
+        const reach = 160;
+        glassSurfaces.forEach((surface) => {
+          const bounds = surface.getBoundingClientRect();
+          let edgeX = Math.min(Math.max(x, bounds.left), bounds.right);
+          let edgeY = Math.min(Math.max(y, bounds.top), bounds.bottom);
+
+          if (x >= bounds.left && x <= bounds.right && y >= bounds.top && y <= bounds.bottom) {
+            const edges = [
+              { distance: y - bounds.top, x, y: bounds.top },
+              { distance: bounds.right - x, x: bounds.right, y },
+              { distance: bounds.bottom - y, x, y: bounds.bottom },
+              { distance: x - bounds.left, x: bounds.left, y }
+            ];
+            const nearest = edges.reduce((best, edge) => edge.distance < best.distance ? edge : best);
+            edgeX = nearest.x;
+            edgeY = nearest.y;
+          }
+
+          const distance = Math.hypot(x - edgeX, y - edgeY);
+          const strength = Math.max(0, 1 - distance / reach);
+          const centerX = bounds.left + bounds.width / 2;
+          const centerY = bounds.top + bounds.height / 2;
+          const edgeAngle = (Math.atan2(edgeY - centerY, edgeX - centerX) * 180 / Math.PI + 90 + 360) % 360;
+          surface.style.setProperty('--edge-angle', `${edgeAngle}deg`);
+          surface.style.setProperty('--edge-alpha', (strength * 0.76).toFixed(3));
+          surface.style.setProperty('--edge-hot-alpha', (strength * 0.82).toFixed(3));
+        });
+      }
+
+      function clearBorderReflection() {
+        lastPointer = null;
+        sourcePanel.style.visibility = 'hidden';
+        glassSurfaces.forEach((surface) => {
+          surface.style.setProperty('--edge-alpha', '0');
+          surface.style.setProperty('--edge-hot-alpha', '0');
+        });
+      }
+
+      if (finePointer) {
+        document.addEventListener('pointermove', (event) => {
+          if (event.pointerType === 'touch') return;
+          lastPointer = { x: event.clientX, y: event.clientY };
+          maybeToggleGodMode(event.clientX, event.clientY, performance.now());
+          positionSourcePanel(event.clientX, event.clientY);
+          if (reduceMotion) return;
+          if (reflectionFrame) return;
+          reflectionFrame = requestAnimationFrame(() => {
+            paintBorderReflection(lastPointer.x, lastPointer.y);
+            reflectionFrame = 0;
+          });
+        }, { passive: true });
+
+        if (!reduceMotion) {
+          window.addEventListener('scroll', () => {
+            if (lastPointer) paintBorderReflection(lastPointer.x, lastPointer.y);
+          }, { passive: true });
+        }
+        window.addEventListener('blur', clearBorderReflection);
+        document.addEventListener('pointerout', (event) => {
+          if (!event.relatedTarget) {
+            clearBorderReflection();
+            wiggleSamples.length = 0;
+          }
+        });
+      }
+
+      contactForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const note = messageField.value.trim();
+        if (!note) {
+          messageField.focus();
+          return;
+        }
+        const reply = replyEmail.value.trim();
+        const body = `${note}${reply ? `\n\nReply email: ${reply}` : ''}`;
+        const subject = 'A note from your profile page';
+        window.location.href = `mailto:domansarkar@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        formStatus.textContent = 'Your email app should open with the note ready to send.';
+      });
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+  </script>
+  <aside class="skills-ticker" aria-label="Technical skills from Doman Sarkar’s resume">
+    <span class="ticker-label" aria-hidden="true">SKILLS</span>
+    <div class="ticker-window">
+      <div class="ticker-track">
+        <div class="ticker-set" role="list">
+          <span class="ticker-skill" role="listitem">C#</span>
+          <span class="ticker-skill" role="listitem">.NET</span>
+          <span class="ticker-skill" role="listitem">React</span>
+          <span class="ticker-skill" role="listitem">JavaScript</span>
+          <span class="ticker-skill" role="listitem">REST APIs</span>
+          <span class="ticker-skill" role="listitem">SQL Server</span>
+          <span class="ticker-skill" role="listitem">MySQL</span>
+          <span class="ticker-skill" role="listitem">Oracle</span>
+          <span class="ticker-skill" role="listitem">Python</span>
+          <span class="ticker-skill" role="listitem">C/C++</span>
+          <span class="ticker-skill" role="listitem">ESP32</span>
+          <span class="ticker-skill" role="listitem">Raspberry Pi</span>
+          <span class="ticker-skill" role="listitem">IoT</span>
+          <span class="ticker-skill" role="listitem">Blender</span>
+          <span class="ticker-skill" role="listitem">Unit &amp; integration testing</span>
+          <span class="ticker-skill" role="listitem">SonarQube</span>
+          <span class="ticker-skill" role="listitem">Git</span>
+        </div>
+        <div class="ticker-set" aria-hidden="true">
+          <span class="ticker-skill">C#</span>
+          <span class="ticker-skill">.NET</span>
+          <span class="ticker-skill">React</span>
+          <span class="ticker-skill">JavaScript</span>
+          <span class="ticker-skill">REST APIs</span>
+          <span class="ticker-skill">SQL Server</span>
+          <span class="ticker-skill">MySQL</span>
+          <span class="ticker-skill">Oracle</span>
+          <span class="ticker-skill">Python</span>
+          <span class="ticker-skill">C/C++</span>
+          <span class="ticker-skill">ESP32</span>
+          <span class="ticker-skill">Raspberry Pi</span>
+          <span class="ticker-skill">IoT</span>
+          <span class="ticker-skill">Blender</span>
+          <span class="ticker-skill">Unit &amp; integration testing</span>
+          <span class="ticker-skill">SonarQube</span>
+          <span class="ticker-skill">Git</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+</body>
+</html>
